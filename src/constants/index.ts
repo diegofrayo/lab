@@ -20,4 +20,10 @@ export const SUBPROJECTS: Subproject[] = [
 			"App that simulates a desktop environment to learn about performance, re-rendering, profiling and optimizations.",
 		enabled: true,
 	},
+	{
+		href: "/css-lab",
+		name: "/css-lab",
+		description: "A set of pages to practice layouts and styling with plain CSS.",
+		enabled: true,
+	},
 ];

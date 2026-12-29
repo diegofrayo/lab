@@ -1,0 +1,18 @@
+.grid-container {
+	display: grid;
+	gap: 32px;
+	grid-template-columns: repeat(auto-fit, min(100%, 472px));
+	justify-content: center;
+	width: 100%;
+
+	/* Experiments */
+	/* grid-template-columns: repeat(auto-fit, minmax(472px, 1fr)); */
+	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 472px), 1fr)); */
+
+	> * {
+		display: grid;
+		grid-row: span 5;
+		grid-template-rows: subgrid;
+		row-gap: 1px;
+	}
+}

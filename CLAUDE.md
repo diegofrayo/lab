@@ -14,6 +14,10 @@ A multi-step form with conditional and async validations, built with react conte
 
 An app that simulates a desktop environment (windows, taskbar, desktop icons and apps) to learn about performance, re-rendering, profiling and optimizations.
 
+### `/css-lab`
+
+A set of pages to practice layouts and styling with plain CSS.
+
 ## Getting started
 
 This project uses [pnpm](https://pnpm.io/).
@@ -42,6 +46,7 @@ The app runs on the local dev server (started via `portless`). Open the printed 
 src/
 ├── app/          # Next.js routes (one page per subproject)
 ├── projects/     # Subproject implementations
+│   ├── css-lab/
 │   ├── form/
 │   └── performance/
 ├── lib/          # Shared utilities
