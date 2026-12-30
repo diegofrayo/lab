@@ -183,7 +183,7 @@ function VideoCard({ video }: { video: Video }): JSX.Element {
 	const classes = {
 		info: cn(
 			"mt-3 grid items-start gap-2",
-			isMix ? "grid-cols-[minmax(0,1fr)_24px]" : "grid-cols-[36px_minmax(0,1fr)_24px]",
+			isMix ? "grid-cols-[minmax(0,1fr)_24px]" : "grid-cols-[36px_minmax(0,1fr)_24px] pl-0.5",
 			isLive && "rounded-b-xl bg-amber-50",
 		),
 		avatar: cn(

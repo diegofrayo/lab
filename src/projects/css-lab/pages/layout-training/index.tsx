@@ -24,27 +24,45 @@ import {
 // gap, position, alignment, overflow, and the size and spacing of the containers).
 
 function LayoutTraining(): JSX.Element {
+	// WITHOUT TEMPLATE AREAS
+	// const classes = {
+	// 	container: cn(
+	// 		"grid h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 lg:grid-cols-[240px_1fr]",
+	// 	),
+	// 	header: cn("grid grid-cols-[auto_auto] justify-start gap-4", [
+	// 		"col-[1/3]",
+	// 		"col-[1/-1]",
+	// 		"col-span-full",
+	// 	]),
+	// 	sidebar: cn(["grid-rows-[1fr_auto] lg:grid"], "hidden"),
+	// 	main: cn(
+	// 		"col-[2/-1] row-[2/2]",
+	// 		"px-4 lg:pr-2 lg:pl-5",
+	// 		"grid min-h-0 min-w-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4",
+	// 	),
+	// 	tags: cn("grid grid-cols-1"),
+	// 	videos: cn(
+	// 		"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+	// 		"overflow-y-auto pt-2 pb-10",
+	// 	),
+	// 	footer: cn("bg-black p-4 text-center text-white", ["col-[1/3]", "col-[1/-1]", "col-span-full"]),
+	// };
+
+	// WITH TEMPLATE AREAS
 	const classes = {
 		container: cn(
 			"grid h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 lg:grid-cols-[240px_1fr]",
+			"[grid-template-areas:'header_header''main_main'] lg:[grid-template-areas:'header_header''sidebar_main']",
 		),
-		header: cn("grid grid-cols-[auto_auto] justify-start gap-4", [
-			"col-[1/3]",
-			"col-[1/-1]",
-			"col-span-full",
-		]),
-		sidebar: cn(["grid-rows-[1fr_auto] lg:grid"], "hidden"),
-		main: cn(
-			"col-[2/-1] row-[2/2]",
-			"px-4 lg:pr-2 lg:pl-5",
-			"grid min-h-0 min-w-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4",
-		),
+		header: cn("grid grid-cols-[auto_auto] justify-start gap-4", ["h-14 [grid-area:header]"]),
+		sidebar: cn(["grid-rows-[1fr_auto] [grid-area:sidebar] lg:grid"], "hidden"),
+		main: cn("[grid-area:main]", "px-4 lg:pr-2 lg:pl-5", "grid min-h-0 min-w-0 gap-4"),
 		tags: cn("grid grid-cols-1"),
 		videos: cn(
 			"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
-			"overflow-y-auto pt-2 pb-10 lg:pb-0",
+			"overflow-y-auto pt-2 pb-10",
 		),
-		footer: cn("bg-black p-4 text-center text-white", ["col-[1/3]", "col-[1/-1]", "col-span-full"]),
+		// footer: cn("bg-black p-4 text-center text-white", ["col-[1/3]", "col-[1/-1]", "col-span-full"]),
 	};
 
 	return (
@@ -207,7 +225,7 @@ function VideoCard({ video }: { video: Video }): JSX.Element {
 	const classes = {
 		info: cn(
 			"relative grid items-start gap-2",
-			isMix ? "grid-cols-[1fr_24px]" : "grid-cols-[auto_1fr_24px]",
+			isMix ? "grid-cols-[1fr_24px]" : "grid-cols-[max-content_minmax(0,1fr)_24px] pl-0.5",
 			isLive && "rounded-b-xl bg-amber-50",
 		),
 		avatar: cn(

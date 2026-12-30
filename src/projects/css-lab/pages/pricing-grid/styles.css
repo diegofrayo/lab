@@ -1,18 +1,29 @@
 .grid-container {
 	display: grid;
 	gap: 32px;
-	grid-template-columns: repeat(auto-fit, min(100%, 472px));
+	grid-template-columns: repeat(auto-fit, min(300px, 100%));
+	/* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 472px), 1fr)); */
 	justify-content: center;
 	width: 100%;
 
 	/* Experiments */
-	/* grid-template-columns: repeat(auto-fit, minmax(472px, 1fr)); */
-	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 472px), 1fr)); */
+	/* grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); */
+	/* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); */
 
 	> * {
 		display: grid;
 		grid-row: span 5;
 		grid-template-rows: subgrid;
-		row-gap: 1px;
+		row-gap: 0;
 	}
 }
+
+/*
+What each line does
+- display: grid: makes the card a grid, which subgrid needs to work.
+- grid-row: span 5: the card takes up 5 rows of .grid-container, one for each child: name, price, description, features and button.
+- grid-template-rows: subgrid: the card uses those 5 parent rows instead of creating its own. Each row is as tall as its tallest content across the cards beside it, so everything lines up.
+- row-gap: 0: a subgrid inherits its parent's gap, so without this you'd get an extra 32px between the title, price and so on. Your mt-* classes already handle that spacing.
+*/
