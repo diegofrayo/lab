@@ -8,7 +8,6 @@ const PAGES = [
 	{ href: "/css-lab/hero", name: "Hero" },
 	{ href: "/css-lab/layout-training", name: "Layout Training" },
 	{ href: "/css-lab/layout-training/final", name: "Layout Training (Final)" },
-	{ href: "/css-lab/playground", name: "Playground" },
 	{ href: "/css-lab/pricing-grid", name: "Pricing Grid" },
 ];
 
