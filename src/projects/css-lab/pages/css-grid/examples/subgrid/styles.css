@@ -1,0 +1,53 @@
+.subgrid-example {
+	.cards {
+		display: grid;
+		gap: 24px;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	}
+
+	/* Each card creates its own rows, so they don't know about the other cards */
+	.card {
+		display: grid;
+		align-content: start;
+		row-gap: 12px;
+	}
+
+	/* Each card uses 5 rows of .cards, one per child, so the cards beside it share their heights */
+	.card-subgrid {
+		grid-row: span 5;
+		grid-template-rows: subgrid;
+		/* A subgrid inherits the gap of its parent (24px) unless it sets its own */
+		row-gap: 12px;
+	}
+
+	/* Decoration */
+	h3 {
+		margin-bottom: 8px;
+		font-family: monospace;
+	}
+
+	.cards + h3 {
+		margin-top: 32px;
+	}
+
+	.card {
+		padding: 16px;
+		border: 1px solid gray;
+		border-radius: 8px;
+
+		> * {
+			background-color: lightskyblue;
+		}
+
+		> h4,
+		> .price {
+			font-size: 20px;
+			font-weight: bold;
+		}
+
+		> button {
+			padding: 8px;
+			background-color: lightsalmon;
+		}
+	}
+}

@@ -1,0 +1,64 @@
+.auto-vs-max-content {
+	.grid-auto {
+		grid-template-columns: auto 1fr 24px;
+	}
+
+	.grid-max-content {
+		grid-template-columns: max-content 1fr 24px;
+	}
+
+	.grid-max-content-minmax {
+		grid-template-columns: max-content minmax(0, 1fr) 24px;
+		overflow-wrap: break-word;
+	}
+
+	.grid-zero {
+		grid-template-columns: 0 1fr 24px;
+	}
+
+	.avatar {
+		width: 36px;
+	}
+
+	[class^="grid-"] {
+		display: grid;
+		gap: 12px;
+	}
+
+	/* Decoration */
+	section + section {
+		margin-top: 32px;
+	}
+
+	h3 {
+		font-family: monospace;
+		font-weight: bold;
+	}
+
+	p {
+		margin-bottom: 8px;
+		color: dimgray;
+		font-size: 14px;
+	}
+
+	[class^="grid-"] {
+		outline: 1px dashed gray;
+
+		> * {
+			padding-block: 16px;
+			background-color: lightskyblue;
+			text-align: center;
+		}
+
+		> :first-child {
+			background-color: lightsalmon;
+		}
+	}
+
+	/* Keeps the overlap visible in the "0" example */
+	.avatar {
+		position: relative;
+		z-index: 1;
+		opacity: 0.8;
+	}
+}

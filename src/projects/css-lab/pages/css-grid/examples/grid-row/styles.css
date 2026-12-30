@@ -1,0 +1,40 @@
+.grid-row-example {
+	container-type: inline-size;
+
+	/* Small: 1 column, so the stories are stacked */
+	.news {
+		display: grid;
+		gap: 16px;
+		grid-template-columns: minmax(0, 1fr);
+
+		/* Large: the featured story on the left and the others on the right */
+		@container (width >= 500px) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		}
+	}
+
+	/*
+	 * Takes 3 rows, one per story beside it.
+	 * "1 / -1" doesn't work here: -1 is the last line of the rows defined in grid-template-rows,
+	 * and these rows are created automatically.
+	 */
+	.featured {
+		@container (width >= 500px) {
+			grid-row: span 3;
+		}
+	}
+
+	/* Decoration */
+	article {
+		padding: 16px;
+		background-color: lightskyblue;
+	}
+
+	.featured {
+		background-color: lightsalmon;
+	}
+
+	h3 {
+		font-weight: bold;
+	}
+}

@@ -1,0 +1,60 @@
+.grid-column-example {
+	container-type: inline-size;
+
+	/* Small: 1 column, so the fields are stacked */
+	.form {
+		display: grid;
+		gap: 16px;
+		grid-template-columns: minmax(0, 1fr);
+
+		/* Large: 6 columns, because 6 can be divided into halves and thirds */
+		@container (width >= 500px) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+	}
+
+	/* span N: take N columns, starting wherever the item is placed */
+	.half {
+		@container (width >= 500px) {
+			grid-column: span 3;
+		}
+	}
+
+	.third {
+		@container (width >= 500px) {
+			grid-column: span 2;
+		}
+	}
+
+	/* start / end: from the first line to the last one (-1), so it takes the full row */
+	.full {
+		grid-column: 1 / -1;
+	}
+
+	/* Negative lines count from the end: this takes the last 2 columns */
+	.submit {
+		@container (width >= 500px) {
+			grid-column: -3 / -1;
+		}
+	}
+
+	/* Decoration */
+	label {
+		padding: 8px;
+		background-color: lightskyblue;
+		font-size: 14px;
+	}
+
+	input {
+		display: block;
+		width: 100%;
+		margin-top: 4px;
+		padding: 8px;
+		background-color: white;
+	}
+
+	button {
+		padding: 12px;
+		background-color: lightsalmon;
+	}
+}
