@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import cn from "~/lib/cn";
 
 const PAGES = [
+	{ href: "/css-lab/css-grid", name: "CSS Grid" },
 	{ href: "/css-lab/dashboard-shell", name: "Dashboard Shell" },
 	{ href: "/css-lab/hero", name: "Hero" },
 	{ href: "/css-lab/layout-training", name: "Layout Training" },

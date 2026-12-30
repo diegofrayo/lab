@@ -1,0 +1,70 @@
+.grid-template-areas {
+	/* Lets the layout respond to the width of this box instead of the screen */
+	container-type: inline-size;
+
+	.layout {
+		display: grid;
+		gap: 12px;
+
+		/* Small: 1 column */
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"header"
+			"nav"
+			"main"
+			"aside"
+			"footer";
+
+		/* Medium: 2 columns */
+		@container (width >= 500px) {
+			grid-template-columns: 140px minmax(0, 1fr);
+			grid-template-areas:
+				"header header"
+				"nav    main"
+				"aside  main"
+				"footer footer";
+		}
+
+		/* Large: 3 columns */
+		@container (width >= 800px) {
+			grid-template-columns: 180px minmax(0, 1fr) 200px;
+			grid-template-areas:
+				"header header header"
+				"nav    main   aside"
+				"footer footer footer";
+		}
+	}
+
+	.layout-header {
+		grid-area: header;
+	}
+
+	.layout-nav {
+		grid-area: nav;
+	}
+
+	.layout-main {
+		grid-area: main;
+	}
+
+	.layout-aside {
+		grid-area: aside;
+	}
+
+	.layout-footer {
+		grid-area: footer;
+	}
+
+	/* Decoration */
+	.layout > * {
+		padding: 16px;
+		background-color: lightskyblue;
+		font-family: monospace;
+		text-align: center;
+	}
+
+	.layout > .layout-main {
+		min-height: 240px;
+		background-color: lightsalmon;
+	}
+}

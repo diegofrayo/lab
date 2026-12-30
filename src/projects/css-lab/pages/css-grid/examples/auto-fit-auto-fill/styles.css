@@ -1,0 +1,34 @@
+.auto-fit-auto-fill {
+	.grid-auto-fill {
+		display: grid;
+		gap: 12px;
+		grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	}
+
+	.grid-auto-fit {
+		display: grid;
+		gap: 12px;
+		grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	}
+
+	/* Decoration */
+	h3 {
+		margin-bottom: 8px;
+		font-family: monospace;
+	}
+
+	.grid-auto-fill {
+		margin-bottom: 24px;
+	}
+
+	.grid-auto-fill,
+	.grid-auto-fit {
+		outline: 1px dashed gray;
+
+		> * {
+			padding: 16px;
+			background-color: lightskyblue;
+			text-align: center;
+		}
+	}
+}
