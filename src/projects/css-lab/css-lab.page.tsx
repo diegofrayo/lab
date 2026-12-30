@@ -5,6 +5,9 @@ import cn from "~/lib/cn";
 const PAGES = [
 	{ href: "/css-lab/dashboard-shell", name: "Dashboard Shell" },
 	{ href: "/css-lab/hero", name: "Hero" },
+	{ href: "/css-lab/layout-training", name: "Layout Training" },
+	{ href: "/css-lab/layout-training/final", name: "Layout Training (Final)" },
+	{ href: "/css-lab/playground", name: "Playground" },
 	{ href: "/css-lab/pricing-grid", name: "Pricing Grid" },
 ];
 
@@ -20,8 +23,6 @@ function CssLabPage(): JSX.Element {
 				<ul className="flex flex-col gap-4">
 					{PAGES.map((page) => (
 						<li key={page.href}>
-							{/* Plain anchor instead of next/link: Next.js keeps global stylesheets loaded
-							    on client-side navigation, so the CSS of one page would leak into the others. */}
 							<a
 								href={page.href}
 								className={cssLabPageStyles.card}
