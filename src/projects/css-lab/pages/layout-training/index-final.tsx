@@ -23,16 +23,20 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 
+import Advertisements from "./components/advertisements";
+import Footer from "./components/footer";
+import { TAGS } from "./layout-training.data";
+
 function LayoutTrainingFinal(): JSX.Element {
 	return (
-		<div className="grid min-h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 lg:grid-cols-[240px_minmax(0,1fr)]">
+		<div className="grid min-h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 sm:grid-rows-[56px_1fr_40px] lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_240px]">
 			<Header />
 			<Sidebar />
 			<main className="min-w-0 px-4 pb-10 lg:pr-2 lg:pl-5">
 				<Tags />
 				<section
 					aria-label="Videos"
-					className="mt-6 grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+					className="mt-6 grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
 				>
 					{VIDEOS.map((video) => (
 						<VideoCard
@@ -42,6 +46,8 @@ function LayoutTrainingFinal(): JSX.Element {
 					))}
 				</section>
 			</main>
+			<Advertisements />
+			<Footer />
 		</div>
 	);
 }
@@ -77,7 +83,7 @@ function Header({ className }: { className?: string }): JSX.Element {
 function Sidebar({ className }: { className?: string }): JSX.Element {
 	const classes = {
 		container: cn(
-			"sticky top-14 hidden h-[calc(100vh-56px)] grid-rows-[1fr_auto] overflow-y-auto px-2 py-1.5 lg:grid",
+			"sticky top-14 hidden h-[calc(100vh-96px)] grid-rows-[1fr_auto] overflow-y-auto px-2 py-1.5 lg:grid",
 			className,
 		),
 	};
@@ -269,13 +275,6 @@ const SIDEBAR_LINKS: SidebarLink[] = [
 ];
 
 const FOOTER_LINKS = ["Términos", "Privacidad", "Más"];
-
-// prettier-ignore
-const TAGS = [
-	"Todo", "Música", "CONMEBOL Libertadores", "En directo", "Atlético Nacional", "Mixes", "Liga Dimayor",
-	"Pódcasts", "Rock de Argentina", "River Plate", "La Liga", "Boca Juniors", "Salsa", "Industria musical",
-	"Pop latino", "Selección de fútbol de Argentina", "Gaming", "Comedia", "Programación", "Subidos recientemente",
-];
 
 const COLORS = ["bg-rose-700", "bg-amber-600", "bg-emerald-700", "bg-sky-700", "bg-violet-700"];
 const BADGE_ICONS: Partial<Record<VideoKind, LucideIcon>> = { live: Radio, mix: Play };

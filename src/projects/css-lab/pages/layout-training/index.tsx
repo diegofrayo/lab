@@ -10,6 +10,8 @@ import {
 	User,
 } from "lucide-react";
 
+import Advertisements from "./components/advertisements";
+import Footer from "./components/footer";
 import {
 	BADGE_ICONS,
 	FOOTER_LINKS,
@@ -25,45 +27,47 @@ import {
 
 function LayoutTraining(): JSX.Element {
 	// WITHOUT TEMPLATE AREAS
-	// const classes = {
-	// 	container: cn(
-	// 		"grid h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 lg:grid-cols-[240px_1fr]",
-	// 	),
-	// 	header: cn("grid grid-cols-[auto_auto] justify-start gap-4", [
-	// 		"col-[1/3]",
-	// 		"col-[1/-1]",
-	// 		"col-span-full",
-	// 	]),
-	// 	sidebar: cn(["grid-rows-[1fr_auto] lg:grid"], "hidden"),
-	// 	main: cn(
-	// 		"col-[2/-1] row-[2/2]",
-	// 		"px-4 lg:pr-2 lg:pl-5",
-	// 		"grid min-h-0 min-w-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4",
-	// 	),
-	// 	tags: cn("grid grid-cols-1"),
-	// 	videos: cn(
-	// 		"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
-	// 		"overflow-y-auto pt-2 pb-10",
-	// 	),
-	// 	footer: cn("bg-black p-4 text-center text-white", ["col-[1/3]", "col-[1/-1]", "col-span-full"]),
-	// };
-
-	// WITH TEMPLATE AREAS
 	const classes = {
 		container: cn(
-			"grid h-screen grid-rows-[56px_1fr] bg-white text-neutral-950 lg:grid-cols-[240px_1fr]",
-			"[grid-template-areas:'header_header''main_main'] lg:[grid-template-areas:'header_header''sidebar_main']",
+			"grid h-screen grid-cols-1 grid-rows-[56px_1fr_auto] bg-white text-neutral-950 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_240px]",
 		),
-		header: cn("grid grid-cols-[auto_auto] justify-start gap-4", ["h-14 [grid-area:header]"]),
-		sidebar: cn(["grid-rows-[1fr_auto] [grid-area:sidebar] lg:grid"], "hidden"),
-		main: cn("[grid-area:main]", "px-4 lg:pr-2 lg:pl-5", "grid min-h-0 min-w-0 gap-4"),
+		header: cn("grid grid-cols-[auto_auto_auto] justify-start gap-4", [
+			"col-[1/4]",
+			"col-[1/-1]",
+			"col-span-full",
+		]),
+		sidebar: cn(["grid-rows-[1fr_auto] lg:grid"], "hidden"),
+		main: cn(
+			"lg:col-[2/2] lg:row-[2/2]",
+			"px-4 lg:pr-2 lg:pl-5",
+			"grid min-h-0 min-w-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4",
+		),
 		tags: cn("grid grid-cols-1"),
 		videos: cn(
-			"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+			"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
 			"overflow-y-auto pt-2 pb-10",
 		),
-		// footer: cn("bg-black p-4 text-center text-white", ["col-[1/3]", "col-[1/-1]", "col-span-full"]),
+		advertisements: cn("xl:block"),
+		footer: cn("bg-black p-4 text-center text-white", ["xl:col-[1/4]", "col-[1/-1]", "col-span-full"]),
 	};
+
+	// WITH TEMPLATE AREAS
+	// const classes = {
+	// 	container: cn(
+	// 		"grid h-screen grid-rows-[56px_1fr_auto] bg-white text-neutral-950 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_240px]",
+	// 		"[grid-template-areas:'header_header''main_main''footer_footer'] lg:[grid-template-areas:'header_header''sidebar_main''footer_footer'] xl:[grid-template-areas:'header_header_header''sidebar_main_advertisements''footer_footer_footer']",
+	// 	),
+	// 	header: cn("grid grid-cols-[auto_auto] justify-start gap-4", ["h-14 [grid-area:header]"]),
+	// 	sidebar: cn(["grid-rows-[1fr_auto] [grid-area:sidebar] lg:grid"], "hidden"),
+	// 	main: cn("[grid-area:main]", "px-4 lg:pr-2 lg:pl-5", "grid min-h-0 min-w-0 gap-4"),
+	// 	tags: cn("grid grid-cols-1"),
+	// 	videos: cn(
+	// 		"grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
+	// 		"overflow-y-auto pt-2 pb-10",
+	// 	),
+	// 	advertisements: cn("[grid-area:advertisements] xl:block"),
+	// 	footer: cn("bg-black p-4 text-center text-white", ["[grid-area:footer]"]),
+	// };
 
 	return (
 		<div className={classes.container}>
@@ -82,9 +86,9 @@ function LayoutTraining(): JSX.Element {
 						/>
 					))}
 				</section>
-				{/* <Advertisement/> */}
 			</main>
-			{/* <footer className={classes.footer}>Footer</footer> */}
+			<Advertisements className={classes.advertisements} />
+			<Footer className={classes.footer} />
 		</div>
 	);
 }
