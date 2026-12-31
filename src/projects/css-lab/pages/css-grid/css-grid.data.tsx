@@ -1,10 +1,13 @@
 import type { GridTopic } from "./css-grid.types";
 import AutoFitAutoFill from "./examples/auto-fit-auto-fill";
 import AutoVsMaxContent from "./examples/auto-vs-max-content";
+import GridAutoFlow from "./examples/grid-auto-flow";
 import GridColumn from "./examples/grid-column";
 import GridRow from "./examples/grid-row";
 import GridTemplateAreas from "./examples/grid-template-areas";
 import MinmaxMin from "./examples/minmax-min";
+import MinmaxZero from "./examples/minmax-zero";
+import PlaceItems from "./examples/place-items";
 import Subgrid from "./examples/subgrid";
 
 // To add an example: create "examples/<id>/index.tsx" and "examples/<id>/styles.css", then list it here.
@@ -30,6 +33,13 @@ export const TOPICS: GridTopic[] = [
 				description:
 					"minmax() sets the minimum and maximum size of a column. min() picks the smallest of its values, so min(100%, 300px) prevents a column from being wider than the container. Resize the result below 300px to see which grids overflow.",
 				preview: <MinmaxMin />,
+			},
+			{
+				id: "minmax-zero",
+				title: "minmax(0, 1fr) vs 1fr",
+				description:
+					"Why use 0 as the minimum? 1fr means minmax(auto, 1fr), so a column can't get narrower than its min-content width: its longest word, code line or image. minmax(0, 1fr) removes that limit, so the columns are equal whatever their content is. Then handle the wide content with overflow-x or overflow-wrap. Resize the result to see the difference.",
+				preview: <MinmaxZero />,
 			},
 		],
 	},
@@ -85,6 +95,30 @@ export const TOPICS: GridTopic[] = [
 				description:
 					"grid-row does the same with rows. In a news page, the featured story takes 3 rows, so it is as tall as the 3 stories beside it without setting a height. Below 500px, the stories are stacked in 1 column.",
 				preview: <GridRow />,
+			},
+		],
+	},
+	{
+		name: "grid-auto-flow & grid-auto-columns",
+		examples: [
+			{
+				id: "grid-auto-flow",
+				title: "grid-auto-flow and grid-auto-columns",
+				description:
+					"When items don't have a defined place, the grid places them automatically and creates the rows or columns it needs. grid-auto-flow sets the direction: row adds rows (the default) and column adds columns. grid-auto-columns sets the size of the columns created this way, which grid-template-columns doesn't define. Resize the result to see the horizontal list scroll.",
+				preview: <GridAutoFlow />,
+			},
+		],
+	},
+	{
+		name: "place-items",
+		examples: [
+			{
+				id: "place-items",
+				title: "place-items: align items in their cells",
+				description:
+					"place-items sets the position of every item inside its cell. It is a shorthand for align-items (vertical) and justify-items (horizontal), and one value sets both. It is the shortest way to center something: display: grid and place-items: center.",
+				preview: <PlaceItems />,
 			},
 		],
 	},

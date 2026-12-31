@@ -1,0 +1,59 @@
+.minmax-zero {
+	.grid-auto-min {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.grid-zero-min {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.scrollable {
+		overflow-x: auto;
+	}
+
+	.shrinkable {
+		min-width: 0;
+	}
+
+	[class^="grid-"] {
+		display: grid;
+		gap: 12px;
+	}
+
+	/* Decoration */
+	section + section {
+		margin-top: 32px;
+	}
+
+	h3 {
+		font-family: monospace;
+		font-weight: bold;
+	}
+
+	p {
+		margin-bottom: 8px;
+		color: dimgray;
+		font-size: 14px;
+	}
+
+	[class^="grid-"] {
+		outline: 1px dashed gray;
+
+		> * {
+			padding-block: 16px;
+			background-color: lightskyblue;
+			text-align: center;
+		}
+
+		> :first-child {
+			background-color: lightsalmon;
+		}
+	}
+
+	/* Keeps the code visible when it spills over the second column */
+	pre {
+		position: relative;
+		z-index: 1;
+		text-align: left;
+	}
+}

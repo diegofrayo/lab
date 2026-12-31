@@ -1,0 +1,72 @@
+.place-items {
+	.grid-stretch {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.grid-center {
+		grid-template-columns: repeat(3, 1fr);
+		place-items: center;
+	}
+
+	.grid-end-start {
+		grid-template-columns: repeat(3, 1fr);
+		place-items: end start;
+	}
+
+	.self-end {
+		place-self: end;
+	}
+
+	.grid-single-center {
+		place-items: center;
+	}
+
+	.grid-content-center {
+		grid-template-columns: repeat(3, 60px);
+		place-content: center;
+	}
+
+	[class^="grid-"] {
+		display: grid;
+		height: 120px;
+	}
+
+	/* Decoration */
+	section + section {
+		margin-top: 32px;
+	}
+
+	h3 {
+		font-family: monospace;
+		font-weight: bold;
+	}
+
+	p {
+		margin-bottom: 8px;
+		color: dimgray;
+		font-size: 14px;
+	}
+
+	[class^="grid-"] {
+		outline: 1px dashed gray;
+
+		> * {
+			padding: 8px 16px;
+			border: 1px solid white;
+			background-color: lightskyblue;
+			text-align: center;
+		}
+
+		> .self-end {
+			background-color: lightsalmon;
+		}
+	}
+
+	/* Draws the lines between the 3 cells */
+	.grid-stretch,
+	.grid-center,
+	.grid-end-start {
+		background-image: linear-gradient(to right, gray 1px, transparent 1px);
+		background-size: calc(100% / 3) 100%;
+	}
+}
