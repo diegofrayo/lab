@@ -38,10 +38,10 @@ export default PricingGrid;
 function Column({ plan }: { plan: Plan }): JSX.Element {
 	const classes = {
 		column: cn(
-			"column rounded-xl px-6 sm:px-11",
+			"column rounded-xl border px-6 sm:px-11",
 			plan.isHighlighted
-				? "column--highlighted bg-[#043873] py-11 text-white shadow-[0_4px_50px_rgba(0,0,0,0.08)]"
-				: "border border-[#FFE492] bg-white py-11 text-[#212529]",
+				? "column--highlighted border-[#043873] bg-[#043873] py-11 text-white shadow-[0_4px_50px_rgba(0,0,0,0.08)]"
+				: "border-[#FFE492] bg-white py-11 text-[#212529]",
 		),
 		name: cn("name text-2xl font-semibold"),
 		price: cn("price mt-7 text-4xl font-bold", plan.isHighlighted && "tracking-wide text-[#FFE492]"),

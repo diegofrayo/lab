@@ -1,9 +1,7 @@
 .grid-container {
 	display: grid;
 	gap: 32px;
-	grid-template-columns: repeat(auto-fit, min(300px, 100%));
-	/* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
-	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 472px), 1fr)); */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 472px), 1fr));
 	justify-content: center;
 	width: 100%;
 
@@ -11,7 +9,6 @@
 	/* grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); */
 	/* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
 	/* grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); */
-
 	> * {
 		display: grid;
 		grid-row: span 5;
